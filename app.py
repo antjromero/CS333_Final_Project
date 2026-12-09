@@ -38,6 +38,30 @@ def add_task():
 
 
 
+@app.route("/delete/<int:id>")
+def delete_task(id):
+
+    task = Task.query.get_or_404(id)
+
+    db.session.delete(task)
+
+    db.session.commit()
+
+    return redirect("/")
+
+
+@app.route("/complete/<int:id>")
+def complete_task(id):
+
+    task = Task.query.get_or_404(id)
+
+    task.completed = True
+
+    db.session.commit()
+
+    return redirect("/")
+
+
 
 if __name__ == "__main__":
     with app.app_context():
