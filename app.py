@@ -63,6 +63,19 @@ def complete_task(id):
 
 
 
+@app.route("/priority/<int:id>", methods=["POST"])
+def update_priority(id):
+
+    task = Task.query.get_or_404(id)
+
+    task.priority = request.form["priority"]
+
+    db.session.commit()
+
+    return redirect("/")
+
+
+
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
