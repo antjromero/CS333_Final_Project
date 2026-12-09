@@ -156,6 +156,33 @@
 
     </div>
 
+     <hr class="mt-5">
+
+    <div class="mt-4">
+        <h3>Task Statistics</h3>
+
+        <p><strong>Total Tasks:</strong>
+            {{ report.total_tasks }}</p>
+
+        <p><strong>Completed Tasks:</strong>
+            {{ report.completed_tasks }}</p>
+
+        <p><strong>Incomplete Tasks:</strong>
+            {{ report.incomplete_tasks }}</p>
+
+        <p><strong>Completion Rate:</strong>
+            {{ report.completion_rate }}%</p>
+
+        <p><strong>High Priority Tasks:</strong>
+            {{ report.high_priority }}</p>
+
+        <p><strong>Medium Priority Tasks:</strong>
+            {{ report.medium_priority }}</p>
+
+        <p><strong>Low Priority Tasks:</strong>
+            {{ report.low_priority }}</p>
+    </div>
+
 </div>
 
 </body>

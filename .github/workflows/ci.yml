@@ -37,3 +37,7 @@ jobs:
         run: |
           coverage run -m pytest
           coverage report --fail-under=75
+
+      - name: Build Docker Image
+        run: |
+          docker build -t task-manager .
