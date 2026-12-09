@@ -331,3 +331,22 @@ def test_update_priority_route():
             )
 
             assert response.status_code == 302
+
+
+# Used to test deployment fail
+@patch("viewer.db.session")
+@patch("viewer.Task")
+def test_update_priority_fail(mock_task, mock_session):
+
+    fake_task = MagicMock()
+
+    mock_task.query.get_or_404.return_value = fake_task
+
+    Viewer.update_priority(
+        1,
+        "Low"
+    )
+
+    assert fake_task.priority == "High"
+
+    mock_session.commit.assert_called_once()
