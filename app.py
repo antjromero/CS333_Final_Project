@@ -18,6 +18,27 @@ def index():
     )
 
 
+@app.route("/add", methods=["POST"])
+def add_task():
+
+    title = request.form["title"]
+
+    priority = request.form["priority"]
+
+    task = Task(
+        title=title,
+        priority=priority
+    )
+
+    db.session.add(task)
+
+    db.session.commit()
+
+    return redirect("/")
+
+
+
+
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
