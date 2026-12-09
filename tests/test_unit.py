@@ -333,7 +333,7 @@ def test_update_priority_route():
             assert response.status_code == 302
 
 
-# Used to test deployment fail
+# Used to demo deployment fail
 @patch("viewer.db.session")
 @patch("viewer.Task")
 def test_update_priority_fail(mock_task, mock_session):
